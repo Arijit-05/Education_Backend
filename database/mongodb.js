@@ -1,6 +1,9 @@
 import mongoose from 'mongoose';
 
-const MONGO_URI = "mongodb+srv://arijit_db:arijit_db@cluster0.hiznnmm.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+const MONGO_URI = process.env.MONGO_URI;
+if (!MONGO_URI) {
+    throw new Error("MongoDB URI is required.")
+}
 
 const connectToDatabase = async () => {
     try {

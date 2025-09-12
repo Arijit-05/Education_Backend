@@ -1,8 +1,6 @@
 import express from 'express'
 
 import dotenv from "dotenv";
-
-import {PORT} from './config/env.js'
 import authRouter from "./routes/auth.routes.js";
 import studentRouter from "./routes/student.routes.js";
 import teacherRouter from "./routes/teacher.routes.js";
