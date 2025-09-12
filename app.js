@@ -16,21 +16,21 @@ const app = express();
 app.use(express.json());
 dotenv.config();
 
+connectToDatabase().then(() => {
+    console.log("MongoDB connection successful!");
+}).catch(err => {
+    console.error("MongoDB connection failed:", err);
+});
+
 // Routes
+app.get('/', (req, res) => {
+    res.send("MongoDB connected. Education backend is up and running...");
+});
 app.use("/api/v1/auth", authRouter)
 app.use("/api/v1/student", studentRouter)
 app.use("/api/v1/teacher", teacherRouter)
 app.use("/api/v1/course", courseRouter)
 app.use("/api/v1/attendance", attendanceRouter)
 app.use("/api/v1/result", resultRouter)
-
-connectToDatabase().then(() =>
-    app.get('/', (req, res) => {
-    res.send("MongoDB connection successful! Education backend is up and running...")
-}))
-
-
-app.listen(PORT, () =>
-    console.log(`Education backend running on http://localhost:${PORT}`));
 
 export default app
