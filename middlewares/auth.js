@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken"
-import {JWT_SECRET, NODE_ENV} from "../config/env.js";
+import {JWT_SECRET} from "../config/env.js";
 
 export const authMiddleware = (req, res, next) => {
     const authHeader = req.headers.authorization;
